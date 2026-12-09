@@ -1,32 +1,36 @@
 @use "../utils/functions" as *;
 @use "../utils/mixins" as *;
 
-h3,
-h4,
-h5 {
-  margin-top: get-lines(3);
-  margin-bottom: get-lines(1);
-  font-weight: 600;
-}
+// 固定ページは本文の見出しがh3から始まるため、記事用（headings-article）とは
+// 別のスケールを使う。記事側を上書きしないよう固定ページ内に限定する。
+.Article--page .Article-body {
+  h3,
+  h4,
+  h5 {
+    margin-top: get-lines(3);
+    margin-bottom: get-lines(1);
+    font-weight: 600;
+  }
 
-h3 + section > h4,
-h4 + section > h5,
-h5 + section > h6 {
-  margin-top: get-lines(1);
-}
+  h3 + section > h4,
+  h4 + section > h5,
+  h5 + section > h6 {
+    margin-top: get-lines(1);
+  }
 
-h3 {
-  @include text(3);
-}
+  h3 {
+    @include text(3);
+  }
 
-h4 {
-  @include text(2);
-}
+  h4 {
+    @include text(2);
+  }
 
-h5 {
-  @include text(1);
-}
+  h5 {
+    @include text(1);
+  }
 
-h6 {
-  @include text(0);
+  h6 {
+    @include text(0);
+  }
 }
